@@ -40,7 +40,7 @@
 <td colspan="4">${grandTotal}</td>
 </tr>
 <tr class="success">
-<td colspan="4"><a href="<c:url value='/productdisplay'/>">Continue Shopping</a>
+<td colspan="4"><a href="<c:url value='/productDisplay'/>">Continue Shopping</a>
 <td colspan="4"><a href="<c:url value='/payment'/>">Payment</a>
 </td>
 </tr>

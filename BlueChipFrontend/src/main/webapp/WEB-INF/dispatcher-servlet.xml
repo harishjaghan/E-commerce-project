@@ -31,6 +31,7 @@
     </bean>
     
       <mvc:resources mapping= "/resources/**" location="/resources/" />
+      <mvc:view-controller path="/" view-name="forward:/index.jsp" />
     
     
 </beans>

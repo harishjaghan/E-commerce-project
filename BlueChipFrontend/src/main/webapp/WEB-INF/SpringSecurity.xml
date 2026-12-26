@@ -33,6 +33,9 @@
          
         <security:logout logout-success-url="/login" logout-url="/perform_logout"/>
         <security:csrf disabled="true" />
+        <security:headers>
+            <security:frame-options disabled="true" />
+        </security:headers>
         </security:http>
         
         

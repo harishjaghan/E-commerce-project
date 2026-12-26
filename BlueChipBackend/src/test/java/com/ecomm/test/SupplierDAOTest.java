@@ -27,26 +27,29 @@ static SupplierDAO supplierDAO;
 		supplierDAO=(SupplierDAO)context.getBean("supplierDAO");
 	}
 	
-	@Ignore
 	@Test
 	public void addSupplierTest()
 	{
 		Supplier supplier=new Supplier();
 		
-		supplier.setSupplierId(5);
 		supplier.setSupplierName("Zebronic");
 		supplier.setSupplierAddr("Zebronic with Basic");
 		
-		assertTrue("Problem in Adding Category: ",supplierDAO.addSupplier(supplier));
+		assertTrue("Problem in Adding Supplier: ",supplierDAO.addSupplier(supplier));
 	}
 	
 	
 	@Test
 	public void listSupplierTest()
 	{
+		Supplier seed=new Supplier();
+		seed.setSupplierName("Sample Supplier");
+		seed.setSupplierAddr("Chennai");
+		assertTrue("Problem in Adding Supplier: ",supplierDAO.addSupplier(seed));
+
 		List<Supplier> listSuppliers=supplierDAO.listSupplier();
 		
-		assertTrue("Problem in Listing the Products",listSuppliers.size()>0);
+		assertTrue("Problem in Listing the Suppliers",listSuppliers.size()>0);
 		
 		System.out.println("-----All Suppliers-----");
 		for(Supplier supplier:listSuppliers)

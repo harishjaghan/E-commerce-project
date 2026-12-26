@@ -34,12 +34,16 @@ public class DBConfig
 	{
 		DriverManagerDataSource dataSource=new DriverManagerDataSource();
 		
+		String url = System.getProperty("db.url", "jdbc:h2:~/Ecommerce;AUTO_SERVER=TRUE");
+		String username = System.getProperty("db.username", "ecomm");
+		String password = System.getProperty("db.password", "ecomm");
+
 		dataSource.setDriverClassName("org.h2.Driver");
-		dataSource.setUrl("jdbc:h2:tcp://localhost/~/Ecommerce");
-		dataSource.setUsername("ecomm");
-		dataSource.setPassword("ecomm");
+		dataSource.setUrl(url);
+		dataSource.setUsername(username);
+		dataSource.setPassword(password);
 		
-		System.out.println("---DataSource Created---");
+		System.out.println("---DataSource Created--- (" + url + ")");
 		return dataSource;
 	}
 	

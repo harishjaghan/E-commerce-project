@@ -6,6 +6,8 @@ import java.io.FileOutputStream;
 import java.util.LinkedHashMap;
 import java.util.List;
 
+import javax.servlet.http.HttpServletRequest;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -100,18 +102,17 @@ public class ProductController
 	
 	
 	@RequestMapping(value="/InsertProduct",method=RequestMethod.POST)
-	public String insertProduct(@ModelAttribute("product")Product product1,@RequestParam("pimage") MultipartFile fileImage,Model m)
+	public String insertProduct(@ModelAttribute("product")Product product1,@RequestParam("pimage") MultipartFile fileImage,HttpServletRequest request,Model m)
 	{
 		productDAO.addProduct(product1);
-		
-		
-		
-		
-		String path="/Users/harishhardy/git/E-comm/BlueChipFrontend/src/main/webapp/resources/images/";
-		
-		path=path+String.valueOf(product1.getProductId())+".jpg";
-		
-		File image=new File(path);
+
+		String imagesDir=request.getServletContext().getRealPath("/resources/images/");
+		File dir=new File(imagesDir);
+		if(!dir.exists())
+		{
+			dir.mkdirs();
+		}
+		File image=new File(dir, String.valueOf(product1.getProductId())+".jpg");
 		
 		if(!fileImage.isEmpty())
 		{
@@ -264,7 +265,7 @@ public class ProductController
 	
 	
 	@RequestMapping(value="/UpdateProduct",method=RequestMethod.POST)
-	public String updateProduct(@RequestParam("proId")int productId,@RequestParam("productName")String productName,@RequestParam("productDesc")String productDesc,@RequestParam("categoryId")int categoryId,@RequestParam("supplierId")int supplierId,@RequestParam("stock")int stock,@RequestParam("price")int price,@RequestParam("pimage") MultipartFile fileImage,Model m)
+	public String updateProduct(@RequestParam("proId")int productId,@RequestParam("productName")String productName,@RequestParam("productDesc")String productDesc,@RequestParam("categoryId")int categoryId,@RequestParam("supplierId")int supplierId,@RequestParam("stock")int stock,@RequestParam("price")int price,@RequestParam("pimage") MultipartFile fileImage,HttpServletRequest request,Model m)
 	{
 		Product p1=new Product();
 		Product product=productDAO.getProduct(productId);
@@ -278,13 +279,14 @@ public class ProductController
 		
 		
 		productDAO.updateProduct(product);
-		
-		
-		String path="/Users/harishhardy/git/E-comm/BlueChipFrontend/src/main/webapp/resources/images/";
-		
-		path=path+String.valueOf(product.getProductId())+".jpg";
-		
-		File image=new File(path);
+
+		String imagesDir=request.getServletContext().getRealPath("/resources/images/");
+		File dir=new File(imagesDir);
+		if(!dir.exists())
+		{
+			dir.mkdirs();
+		}
+		File image=new File(dir, String.valueOf(product.getProductId())+".jpg");
 		
 		if(!fileImage.isEmpty())
 		{

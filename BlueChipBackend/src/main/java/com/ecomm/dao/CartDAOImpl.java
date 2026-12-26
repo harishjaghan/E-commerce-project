@@ -76,9 +76,10 @@ public class CartDAOImpl implements CartDAO
 	public List<Cart> listCartItems(String username)
 	{
 	 Session s=sessionFactory.openSession();
-	 Query q=s.createQuery("from Cart c where c.username=:uname and productstatus='NP'");
+	 Query q=s.createQuery("from Cart c where c.username=:uname and c.productStatus='NP'");
 	 q.setParameter("uname", username);
 	 List<Cart> CartItemlist=q.list();
+	 s.close();
 	 return CartItemlist;
 	}
 

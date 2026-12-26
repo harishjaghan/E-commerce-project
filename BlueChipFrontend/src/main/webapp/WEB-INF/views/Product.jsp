@@ -6,7 +6,7 @@
 
 <table  align="center" class=" table table-bordered">
 
-<form:form action="InsertProduct" modelAttribute="product" enctype="multipart/form-data" method="post">
+<form:form action="${pageContext.request.contextPath}/InsertProduct" modelAttribute="product" enctype="multipart/form-data" method="post">
 
 
 	

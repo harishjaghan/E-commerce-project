@@ -24,21 +24,23 @@ public class UserDAOTest
 		userDAO=(UserDAO)context.getBean("userDAO");
 	}
 	
-	@Ignore
 	@Test
 	public  void registerUserTest()
 	{
-		UserDetail user=new UserDetail();
-		
-		user.setUsername("ragav");
-		user.setPassword("pass123");
-		user.setEmailId("ragav@gmail.com");
-		user.setMobileNo("9374869223");
-		user.setRole("ROLE_ADMIN");
-		user.setAddress("Chennai");
-		user.setEnabled(true);
-		
-		assertTrue("Problem in Registering the User: ",userDAO.registerUser(user));
+		if(userDAO.getUserDetail("ragav")==null)
+		{
+			UserDetail user=new UserDetail();
+			
+			user.setUsername("ragav");
+			user.setPassword("pass123");
+			user.setEmailId("ragav@gmail.com");
+			user.setMobileNo("9374869223");
+			user.setRole("ROLE_ADMIN");
+			user.setAddress("Chennai");
+			user.setEnabled(true);
+			
+			assertTrue("Problem in Registering the User: ",userDAO.registerUser(user));
+		}
 	}
 	
 	
@@ -47,6 +49,18 @@ public class UserDAOTest
 	public void updateUserTest()
 	{
 		UserDetail user=userDAO.getUserDetail("tarun");
+		if(user==null)
+		{
+			user=new UserDetail();
+			user.setUsername("tarun");
+			user.setPassword("pass123");
+			user.setEmailId("tarun@gmail.com");
+			user.setMobileNo("9000000000");
+			user.setRole("ROLE_USER");
+			user.setAddress("Chennai");
+			user.setEnabled(true);
+			assertTrue("Problem in Registering the User: ",userDAO.registerUser(user));
+		}
 		
 		user.setAddress("kerala");
 		user.setMobileNo("6436545467");
