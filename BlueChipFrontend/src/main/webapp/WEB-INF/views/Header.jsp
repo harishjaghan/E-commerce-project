@@ -22,8 +22,8 @@
 </div>
 <ul class="nav navbar-nav">
 <c:if test="${!sessionScope.loggedIn}">
-<li><a href="index.jsp"><span class="glyphicon glyphicon-home"></span> Home</a></li>
-<li><a href="aboutUs.jsp"><span class="glyphicon glyphicon-zoom-in"></span> About Us</a></li>
+<li><a href="<c:url value='/index.jsp'/>"><span class="glyphicon glyphicon-home"></span> Home</a></li>
+<li><a href="<c:url value='/aboutUs.jsp'/>"><span class="glyphicon glyphicon-zoom-in"></span> About Us</a></li>
 
 <li><a href="<c:url value='/productDisplay'/>"><span class="glyphicon glyphicon-th"></span> Products</a></li>
 
@@ -32,13 +32,13 @@
 
 <c:if test="${sessionScope.loggedIn}">
 <c:if test="${sessionScope.role=='ROLE_ADMIN'}">
-<li><a href="index.jsp"><span class="glyphicon glyphicon-home"></span> Home</a></li>
+<li><a href="<c:url value='/index.jsp'/>"><span class="glyphicon glyphicon-home"></span> Home</a></li>
 <li><a href="<c:url value='/category'/>"><span class="glyphicon glyphicon-transfer"></span> Manage Category</a></li>
 <li><a href="<c:url value='/product'/>"><span class="glyphicon glyphicon-equalizer"></span> Manage Product</a></li>
 <li><a href="<c:url value='/supplier'/>"><span class="glyphicon glyphicon-copy"></span> Manage Supplier</a></li>
 </c:if>
 <c:if test="${sessionScope.role=='ROLE_USER'}">
-<li><a href="index.jsp"><span class="glyphicon glyphicon-home"></span> Home</a></li>
+<li><a href="<c:url value='/index.jsp'/>"><span class="glyphicon glyphicon-home"></span> Home</a></li>
 <ul class="nav navbar-nav navbar-right"><li><a href="<c:url value='/showCart'/>"><span class="glyphicon glyphicon-shopping-cart">Cart(${sessionScope.cartSize})</span></a></li></ul>       
 <li class="dropdown"><a class="dropdown-toggle" data-toggle="dropdown" href="#">Category List <span class="glyphicon glyphicon-save"></span></a>
 <ul class="dropdown-menu">

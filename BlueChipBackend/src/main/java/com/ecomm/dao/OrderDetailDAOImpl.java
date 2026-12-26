@@ -35,7 +35,7 @@ public class OrderDetailDAOImpl implements OrderDetailDAO {
 	@Override
 	public boolean updateCartItemStatus(String username) {
 		Session session=sessionFactory.getCurrentSession();
-		Query query=session.createQuery("update Cart set productstatus='P' where username=:uname");
+		Query query=session.createQuery("update Cart set productStatus='P' where username=:uname");
 		query.setParameter("uname", username);
 		
 		

@@ -40,8 +40,18 @@ public static void executefirst()
 		assertTrue("the problem is with cart Insertion:", cartDao.addCartItem(cartItem));
 	}
 
+	@Test
 	public void listCartitems()
 	{
+		Cart cartItem=new Cart();
+		cartItem.setProductId(7);
+		cartItem.setProductName("Intel");
+		cartItem.setPrice(50000);
+		cartItem.setQuantity(1);
+		cartItem.setProductStatus("NP");
+		cartItem.setUsername("siddhu");
+		assertTrue("the problem is with cart Insertion:", cartDao.addCartItem(cartItem));
+
 		List<Cart> CartItemlist=cartDao.listCartItems("siddhu");
 		assertTrue("the problem is with  CartItemlist :", CartItemlist.size()>0);
 		for(Cart cart:CartItemlist)

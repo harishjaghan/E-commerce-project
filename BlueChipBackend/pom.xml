@@ -45,12 +45,10 @@
     <version>5.4.1.Final</version>
 </dependency>
 
-<!-- https://mvnrepository.com/artifact/com.h2database/h2 -->
 <dependency>
     <groupId>com.h2database</groupId>
     <artifactId>h2</artifactId>
     <version>1.4.197</version>
-    <scope>test</scope>
 </dependency>
 
 <!-- https://mvnrepository.com/artifact/junit/junit -->
@@ -61,12 +59,21 @@
     <scope>test</scope>
 </dependency>
 
-
-
-
-    
-    
-    
-    
   </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.5.4</version>
+        <configuration>
+          <argLine>--add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.lang.reflect=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED</argLine>
+          <systemPropertyVariables>
+            <db.url>jdbc:h2:mem:ecomm_test;DB_CLOSE_DELAY=-1</db.url>
+          </systemPropertyVariables>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
 </project>

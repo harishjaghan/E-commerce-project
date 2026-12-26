@@ -27,7 +27,6 @@ public class CategoryDAOTest
 		categoryDAO=(CategoryDAO)context.getBean("categoryDAO");
 	}
 	
-	//@Ignore
 	@Test
 	public void addCategoryTest()
 	{
@@ -38,42 +37,49 @@ public class CategoryDAOTest
 		assertTrue("Promblem in Category Insertion",categoryDAO.addCategory(category));
 	}
 	
-	//@Ignore
 	@Test
 	public void deleteCategoryTest()
 	{
-		Category category=categoryDAO.getCategory(1);
-		
-		assertTrue("Problem in Category Deletion: ",categoryDAO.deleteCategory(category));
+		Category category=new Category();
+		category.setCategoryName("TempCategory");
+		category.setCategoryDesc("To be deleted");
+		assertTrue("Problem in Category Insertion: ",categoryDAO.addCategory(category));
+
+		Category fetched=categoryDAO.getCategory(category.getCategoryId());
+		assertNotNull("Inserted category not found", fetched);
+		assertTrue("Problem in Category Deletion: ",categoryDAO.deleteCategory(fetched));
 	}
 	
-	//@Ignore
 	@Test
 	public void updateCategoryTest()
 	{
-		Category category=categoryDAO.getCategory(2);
+		Category category=new Category();
+		category.setCategoryName("MotherBoard");
+		category.setCategoryDesc("Basic MotherBoard");
+		assertTrue("Problem in Category Insertion: ",categoryDAO.addCategory(category));
+
 		category.setCategoryDesc("All Configuration MotherBoard of Intel");
-		
 		assertTrue("Problem in Category Updation: ",categoryDAO.updateCategory(category));
-		
 	}
-	
 	
 	@Test
 	public void listCategoriesTest()
 	{
+		Category category=new Category();
+		category.setCategoryName("Laptops");
+		category.setCategoryDesc("Gaming and Business Laptops");
+		assertTrue("Problem in Category Insertion: ",categoryDAO.addCategory(category));
+
 		List<Category> listCategories=categoryDAO.listCategory();
 		
 		assertTrue("Problem in Listing Categories",listCategories.size()>0);
 		
-		for(Category category:listCategories)
+		for(Category item:listCategories)
 		{
-			System.out.print(category.getCategoryId()+"::");
-			System.out.print(category.getCategoryName()+"::");
-			System.out.println(category.getCategoryDesc());
+			System.out.print(item.getCategoryId()+"::");
+			System.out.print(item.getCategoryName()+"::");
+			System.out.println(item.getCategoryDesc());
 		}
 	}
-	
-	
 
 }

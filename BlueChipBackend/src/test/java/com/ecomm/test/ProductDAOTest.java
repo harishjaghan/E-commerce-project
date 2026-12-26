@@ -27,7 +27,6 @@ static ProductDAO productDAO;
 		productDAO=(ProductDAO)context.getBean("productDAO");
 	}
 	
-	@Ignore
 	@Test
 	public void addProductTest()
 	{
@@ -37,15 +36,24 @@ static ProductDAO productDAO;
 		product.setProductDesc("Zebronic  with Configuration");
 		product.setStock(15);
 		product.setSupplierId(1);
-		product.setCategoryId(3);
+		product.setCategoryId(2);
 		product.setPrice(4000);
 		
-		assertTrue("Problem in Adding Category: ",productDAO.addProduct(product));
+		assertTrue("Problem in Adding Product: ",productDAO.addProduct(product));
 	}
 	
 	@Test
 	public void listProductTest()
 	{
+		Product seed=new Product();
+		seed.setProductName("Sample Gadget");
+		seed.setProductDesc("Sample description");
+		seed.setStock(10);
+		seed.setSupplierId(1);
+		seed.setCategoryId(2);
+		seed.setPrice(1000);
+		assertTrue("Problem in Adding Product: ",productDAO.addProduct(seed));
+
 		List<Product> listProducts=productDAO.listProduct();
 		
 		assertTrue("Problem in Listing the Products",listProducts.size()>0);
@@ -64,6 +72,15 @@ static ProductDAO productDAO;
 	@Test
 	public void listProductCategoryWiseTest()
 	{
+		Product seed=new Product();
+		seed.setProductName("Category 2 Item");
+		seed.setProductDesc("Seeded for category-wise query");
+		seed.setStock(5);
+		seed.setSupplierId(1);
+		seed.setCategoryId(2);
+		seed.setPrice(2500);
+		assertTrue("Problem in Adding Product: ",productDAO.addProduct(seed));
+
 		List<Product> listProducts=productDAO.listProductCategoryWise(2);
 		
 		assertTrue("Problem in Listing the Products",listProducts.size()>0);
